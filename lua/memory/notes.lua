@@ -31,9 +31,13 @@ local function slug(name)
 end
 
 function M.folder()
-  local data = uji.data.dir()
+  local dir = uji.data and uji.data.dir
+  if not dir then
+    return nil, "this uji has no uji.data.dir(); update uji to keep notes"
+  end
+  local data = dir()
   if not data then
-    return nil
+    return nil, "uji has no data folder to keep its notes in"
   end
   local parts = {}
   for part in (project():gsub("^[/\\]+", "")):gmatch("[^/\\]+") do
@@ -111,9 +115,9 @@ function M.add(text, topic)
   if note == "" then
     return nil, "a note needs some text"
   end
-  local folder = M.folder()
+  local folder, why = M.folder()
   if not folder then
-    return nil, "uji has no data folder to keep its notes in"
+    return nil, why
   end
   local name = slug(topic) or TOPIC
   local path = uji.fs.join(folder, name .. ".md")
