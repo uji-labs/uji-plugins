@@ -46,6 +46,8 @@ local function register(server, tools)
         local name = server.name .. "__" .. tool.name
         uji.tool.add(name, {
             description = tool.description or tool.name,
+            guidance = "Provided by the MCP server `" .. server.name .. "`. Its arguments are defined by that "
+                .. "server; send the schema's fields exactly and read any error it returns before retrying.",
             parameters = tool.inputSchema or { type = "object", properties = {} },
             subject = tool.name,
             run = function(args, ctx)

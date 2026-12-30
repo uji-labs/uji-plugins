@@ -66,6 +66,10 @@ function M.setup()
       .. "every turn and you read the note files themselves with `read_file` when one matters. Use it when the person "
       .. "corrects you, or tells you something you would otherwise have to be told again. One note per call, a sentence "
       .. "or two. Do not keep what you can read from the repo, and do not keep anything the instruction files already say.",
+    guidance = "Call this when the user corrects you or tells you a preference, fact or naming you would otherwise "
+      .. "have to be told again. Keep one note per call, a sentence or two, and put it in the `topic` file it "
+      .. "belongs with - reuse a topic the index already names when it fits. Never store secrets or anything the "
+      .. "repository or its instruction files already say.",
     parameters = {
       type = "object",
       properties = {

@@ -307,6 +307,12 @@ function M.setup(opts)
       .. "and get back their final answers. Give `agent` and `task` for one task, `tasks` for several that "
       .. "run at the same time, or `chain` for steps that run in order, where `{previous}` in a step's task "
       .. "is replaced by the answer of the step before. An agent sees only its task, so include what it needs.",
+    guidance = "Use subagents for work that is self-contained or can run in parallel: independent research, a wide "
+      .. "search, or a second opinion. Each agent starts with no conversation history, so give it every fact, path "
+      .. "and constraint it needs in `task` and say what it should return. Pass `agent` and `task` for one task, "
+      .. "`tasks` for independent work that can run at once, and `chain` when a later step needs the earlier answer "
+      .. "as `{previous}`. Set `cwd` when the work belongs in a subdirectory, and leave `scope` at its default "
+      .. "(`user`) unless project agents are needed. Do not hand off a small job that takes only a tool call or two.",
     parameters = {
       type = "object",
       properties = {

@@ -29,6 +29,9 @@ function M.setup(opts)
   uji.tool.add("web_search", {
     description = "Search the web and return the top results with their title, url and highlights. "
       .. "Use it for current information, documentation and error messages you do not recognise.",
+    guidance = "Search the web for current information, external documentation, release notes, or an error message "
+      .. "you do not recognise. Describe the page you want to find rather than typing keywords. Read the results "
+      .. "and fetch the pages that matter with `web_fetch` instead of trusting a snippet to be complete.",
     subject = "web search",
     policy = opts.policy,
     parameters = {
@@ -52,6 +55,9 @@ function M.setup(opts)
   uji.tool.add("web_fetch", {
     description = "Fetch a web page and return its text. "
       .. "Use it to read a page that web_search found or a URL you were given.",
+    guidance = "Fetch a page you found with `web_search` or a URL the user gave you and read its text. Prefer the "
+      .. "narrow page that answers the question over a large index, and lower `chars` when you only need part of "
+      .. "it. If the fetch fails or returns nothing, say so instead of guessing at the page's content.",
     subject = function(args)
       return type(args) == "table" and type(args.url) == "string" and args.url or "web fetch"
     end,

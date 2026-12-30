@@ -32,7 +32,9 @@ local function screen(slots)
     ito.ToolbarItems(placement.keyboard),
     slots.composer(),
     slots.jobs(),
+    ito.Spacer():height(1),
     slots.status(),
+    ito.Spacer():height(1),
     ito.ToolbarItems(placement.bottom_bar),
   })
 end
